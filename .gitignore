@@ -1,0 +1,8 @@
+dist/
+node_modules/
+.wrangler/
+*.sqlite*
+*.zip
+.env*
+.dev.vars*
+.openai-local/
