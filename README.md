@@ -4,12 +4,25 @@ A portrait physics game with original Canvas sprites, generated landscape and or
 ## Play locally
 Install Node 24 and zip. Run npm run build then npm run dev and open http://localhost:5173. The local leaderboard resets when the server stops. npm test checks the local scoring endpoint, real physics simulation, both powers, level progression and restart. No runtime dependencies to install.
 
-## Deploy on your own Cloudflare account
+## Cloudflare Worker
+
+The repository configuration targets the orbitfall Worker with the DB binding for orbitfall-scores. The database ID identifies the database and does not authorize access. Keep Cloudflare credentials outside this repository. For subsequent deployments to the same account, run the tests and build, apply any pending migrations and deploy from the repository root.
+
+```sh
+npm test
+npm run build
+npx wrangler@4 d1 migrations apply DB --remote
+npx wrangler@4 deploy
+```
+
+The initial SQL can be applied again safely to a database provisioned via the API. The source ZIP served by the game uses a placeholder for the database ID.
+
+## Deploy a separate copy
 Use a terminal in the extracted project directory with Node 24, npm and zip (Linux, macOS or WSL). Sign into your own account with Workers deployment and D1 creation permissions.
 
 1. Run npx wrangler@4 login
 2. Run npx wrangler@4 d1 create orbitfall-scores and decline automatic config edits if prompted.
-3. In wrangler.jsonc replace REPLACE_WITH_D1_ID with the returned database UUID. Keep binding DB. Change the Worker name if needed.
+3. In wrangler.jsonc replace the current database_id value with the returned database UUID. Keep binding DB. Change the Worker name if needed.
 4. Run npm run build
 5. Run npx wrangler@4 d1 migrations apply DB --remote
 6. Run npx wrangler@4 deploy

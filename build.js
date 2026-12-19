@@ -15,10 +15,20 @@ execFileSync('zip',['-qr','orbitfall.zip','.gitignore','public','drizzle','READM
 execFileSync('zip',['-qj','orbitfall.zip','dist/template/wrangler.jsonc']);rmSync('dist/template',{recursive:true});
 files['/orbitfall.zip']=['application/zip',read('orbitfall.zip').toString('base64')];
 write('dist/server/index.js',read('api.js','utf8')+'\nconst files='+JSON.stringify(files)+`;
+// Decode once per isolate and reuse the bytes for subsequent requests.
+function asset(file){
+ if(typeof file[1]==='string'){
+  const raw=atob(file[1]);
+  const data=new Uint8Array(raw.length);
+  for(let i=0;i<data.length;i++)data[i]=raw.charCodeAt(i);
+  file[1]=data;
+ }
+ return file[1]
+}
 export default {async fetch(req,env){
  let path=new URL(req.url).pathname;
  if(path==='/api/scores')return scores(req,env.DB);
  let file=files[path==='/'?'/index.html':path];
  if(!file)return new Response('Not found',{status:404});
- return new Response(Uint8Array.from(atob(file[1]),c=>c.charCodeAt(0)),{headers:{'content-type':file[0],'cache-control':'private, max-age=60'}})
+ return new Response(asset(file),{headers:{'content-type':file[0],'cache-control':'private, max-age=60'}})
 }}`);
