@@ -2,5 +2,5 @@
  "name":"orbitfall",
  "main":"dist/server/index.js",
  "compatibility_date":"2026-01-01",
- "d1_databases":[{"binding":"DB","database_name":"missile-io-db","database_id":"a4addc3c-4a69-4c34-8dc3-da88de46a3cf","migrations_dir":"drizzle"}]
+ "d1_databases":[{"binding":"DB","database_name":"odstudios-db","database_id":"f668eb64-4cc7-455d-8b60-4594adb6109c","migrations_dir":"drizzle"}]
 }

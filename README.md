@@ -6,7 +6,7 @@ Install Node 24 and zip. Run npm run build then npm run dev and open http://loca
 
 ## Cloudflare Worker
 
-The repository configuration targets the orbitfall Worker with the DB binding for missile-io-db, shared with ODStudios Pages and the Missile.io Worker. The scores table is shared with the studio Orbitfall leaderboard. The database ID identifies the database and does not authorize access. Keep Cloudflare credentials outside this repository. For production deploys, use the existing scores table. Coordinate schema changes with ODStudios and review migrations against the shared schema before applying them.
+The repository configuration targets the orbitfall Worker with the DB binding for odstudios-db, shared with ODStudios Pages and the Missile.io Worker. The scores table is shared with the studio Orbitfall leaderboard. The database ID identifies the database and does not authorize access. Keep Cloudflare credentials outside this repository. For production deploys, use the existing scores table. Coordinate schema changes with ODStudios and review migrations against the shared schema before applying them.
 
 ```sh
 npm test
