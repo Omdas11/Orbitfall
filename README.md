@@ -6,12 +6,11 @@ Install Node 24 and zip. Run npm run build then npm run dev and open http://loca
 
 ## Cloudflare Worker
 
-The repository configuration targets the orbitfall Worker with the DB binding for orbitfall-scores. The database ID identifies the database and does not authorize access. Keep Cloudflare credentials outside this repository. For subsequent deployments to the same account, run the tests and build, apply any pending migrations and deploy from the repository root.
+The repository configuration targets the orbitfall Worker with the DB binding for missile-io-db, shared with ODStudios Pages and the Missile.io Worker. The scores table is shared with the studio Orbitfall leaderboard. The database ID identifies the database and does not authorize access. Keep Cloudflare credentials outside this repository. For production deploys, use the existing scores table. Coordinate schema changes with ODStudios and review migrations against the shared schema before applying them.
 
 ```sh
 npm test
 npm run build
-npx wrangler@4 d1 migrations apply DB --remote
 npx wrangler@4 deploy
 ```
 
@@ -22,7 +21,7 @@ Use a terminal in the extracted project directory with Node 24, npm and zip (Lin
 
 1. Run npx wrangler@4 login
 2. Run npx wrangler@4 d1 create orbitfall-scores and decline automatic config edits if prompted.
-3. In wrangler.jsonc replace the current database_id value with the returned database UUID. Keep binding DB. Change the Worker name if needed.
+3. In wrangler.jsonc set database_name to orbitfall-scores and replace the current database_id value with the returned database UUID. Keep binding DB. Change the Worker name if needed.
 4. Run npm run build
 5. Run npx wrangler@4 d1 migrations apply DB --remote
 6. Run npx wrangler@4 deploy
